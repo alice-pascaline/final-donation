@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { FaEnvelope, FaArrowLeft, FaCheckCircle } from 'react-icons/fa';
+import { forgotPassword } from '../services/authService';
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
-  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -15,14 +15,14 @@ const ForgotPassword = () => {
     setLoading(true);
     
     try {
-      // Simulate API call - replace with actual API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      // For demo purposes, we'll just show success
-      // In production, this would be an actual API call
+      await forgotPassword(email);
       setSuccess(true);
     } catch (err) {
-      setError('Failed to send reset email. Please try again.');
+      if (!err.response) {
+        setError('Cannot reach server. Please ensure backend is running and try again.');
+      } else {
+        setError(err.response?.data?.message || 'Failed to send reset email. Please try again.');
+      }
     } finally {
       setLoading(false);
     }

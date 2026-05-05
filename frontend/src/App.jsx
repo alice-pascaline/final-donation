@@ -6,6 +6,7 @@ import Landing from './pages/Landing';
 import About from './pages/About';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import ForgotPassword from './pages/ForgotPassword';
 import DonorDashboard from './pages/DonorDashboard';
 import DonorMatches from './pages/DonorMatches';
 import DonorDonations from './pages/DonorDonations';
@@ -49,6 +50,7 @@ const AppRoutes = () => {
     <Routes>
       <Route path="/login" element={user ? <Navigate to={`/${user.role}/dashboard`} /> : <Login />} />
       <Route path="/register" element={user ? <Navigate to={`/${user.role}/dashboard`} /> : <Register />} />
+      <Route path="/forgot-password" element={user ? <Navigate to={`/${user.role}/dashboard`} /> : <ForgotPassword />} />
       
       <Route path="/donor/dashboard" element={
         <ProtectedRoute allowedRoles={['donor']}>

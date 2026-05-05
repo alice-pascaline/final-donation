@@ -29,7 +29,11 @@ const Login = () => {
         navigate('/admin/dashboard');
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Login failed');
+      if (!err.response) {
+        setError('Cannot reach server. Please ensure backend is running and try again.');
+      } else {
+        setError(err.response?.data?.message || 'Login failed');
+      }
     } finally {
       setLoading(false);
     }
@@ -95,7 +99,7 @@ const Login = () => {
         </form>
 
         <div className="text-center mt-6">
-          <Link to="#" className="text-red-600 font-semibold hover:text-red-700 block mb-2">
+          <Link to="/forgot-password" className="text-red-600 font-semibold hover:text-red-700 block mb-2">
             Forgot password?
           </Link>
           <p className="text-gray-600">

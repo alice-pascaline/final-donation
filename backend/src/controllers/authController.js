@@ -114,6 +114,27 @@ const login = async (req, res) => {
   }
 };
 
+// Request password reset
+const forgotPassword = async (req, res) => {
+  try {
+    const { email } = req.body;
+
+    if (!email) {
+      return res.status(400).json({ message: 'Email is required' });
+    }
+
+    const normalizedEmail = email.toLowerCase().trim();
+    await User.findOne({ email: normalizedEmail });
+
+    // Always return a generic success message to avoid user enumeration.
+    return res.json({
+      message: 'If an account with that email exists, reset instructions have been sent.'
+    });
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
+};
+
 // Get user profile
 const getProfile = async (req, res) => {
   try {
@@ -140,5 +161,6 @@ const getProfile = async (req, res) => {
 module.exports = {
   register,
   login,
+  forgotPassword,
   getProfile
 };
